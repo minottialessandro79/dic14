@@ -99,5 +99,8 @@ public class Cinema {
         System.out.println();
 
         System.out.println("Assegnati " + postiSinistra + " posti a sinistra, " + postiCentrali + " posti al centro, " + postiDestra + " posti a destra; totale " + spettatori + " spettatori.");
+        
+        System.exit(0);
+        input.close();
     }
 }
