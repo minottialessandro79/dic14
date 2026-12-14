@@ -4,41 +4,34 @@ import java.util.Scanner;
 
 public class Cinema {
 	private int spettatori;
-	private int postiDestra;
-	private int postiSinistra;
-	private int postiCentrali;
+	private int postiDestra = 0;
+	private int postiSinistra = 0;
+	private int postiCentrali = 0;
 	
 	Scanner input = new Scanner(System.in);
 	
-	public void setGeneraBiglietti(int spettatori) { // setter spettatori
-		
-		boolean biglietto = true;
-		
-		do {
-			
-			System.out.println("Inserisci il numero di spettatori (max 300): ");
-			spettatori = input.nextInt();
-			
-			if (spettatori > 0 && spettatori <= 300) {
-				this.spettatori = spettatori;
-				biglietto = false;
-			} else {
-				System.out.println("Il numero di spettatori non è valido!");
-			}
-		} while (biglietto);
-		
-		System.out.println("Posti occupati: " + biglietto);
+	public void setSpettatori() {
+
+	    do {
+	        System.out.println("Inserisci il numero di spettatori (max 300): ");
+	        spettatori = input.nextInt();
+
+	        if (spettatori > 300) {
+	            System.out.println("Capienza superata! " + "La sala dispone di soli 300 posti.");
+
+	        } else if (spettatori <= 0) {
+	            System.out.println("Inserire almeno uno spettatore!");
+
+	        }
+
+	    } while (spettatori < 1 || spettatori > 300);
 	}
 	
-	public int getGeneraBiglietti() { // getter spettatori
+	public int getSpettatori() { 
 		return spettatori;
 	}
 	
-	public void setAssegnaPosti(int postiDestra, int postiSinistra, int postiCentrali) {
-
-	    this.postiSinistra = 0;
-	    this.postiCentrali = 0;
-	    this.postiDestra = 0;
+	public void setAssegnaPosti() {
 
 	    for (int i = 1; i <= spettatori; i++) {
 
@@ -100,7 +93,6 @@ public class Cinema {
 
         System.out.println("Assegnati " + postiSinistra + " posti a sinistra, " + postiCentrali + " posti al centro, " + postiDestra + " posti a destra; totale " + spettatori + " spettatori.");
         
-        System.exit(0);
-        input.close();
     }
+	
 }

@@ -5,11 +5,13 @@ public class CinemaTest {
 	public static void main(String[] args) {
 		Cinema cinema = new Cinema();
 
-        cinema.setGeneraBiglietti(0);
+        cinema.setSpettatori();
 
-        cinema.setAssegnaPosti(0, 0, 0);
+        cinema.setAssegnaPosti();
 
         cinema.stampaPosti();
+        
+        System.exit(0);
 	}
 
 }
