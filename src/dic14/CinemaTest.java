@@ -6,10 +6,16 @@ public class CinemaTest {
 		Cinema cinema = new Cinema();
 
         cinema.setSpettatori();
-
         cinema.setAssegnaPosti();
-
         cinema.stampaPosti();
+
+        System.out.println("Numero spettatori: " + cinema.getSpettatori());
+
+        System.out.println("Posti a sinistra: " + cinema.getAssegnaPostiSinistra());
+
+        System.out.println("Posti al centro: " + cinema.getAssegnaPostiCentrali());
+
+        System.out.println("Posti a destra: " + cinema.getAssegnaPostiDestra());
         
         System.exit(0);
 	}

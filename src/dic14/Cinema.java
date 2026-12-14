@@ -1,12 +1,14 @@
 package dic14;
 
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Cinema {
 	private int spettatori;
-	private int postiDestra = 0;
-	private int postiSinistra = 0;
-	private int postiCentrali = 0;
+	
+	private ArrayList<Integer> postiDestra = new ArrayList<>();
+	private ArrayList<Integer> postiSinistra = new ArrayList<>();
+	private ArrayList<Integer> postiCentrali = new ArrayList<>();
 	
 	Scanner input = new Scanner(System.in);
 	
@@ -33,65 +35,41 @@ public class Cinema {
 	
 	public void setAssegnaPosti() {
 
-	    for (int i = 1; i <= spettatori; i++) {
+        for (int i = 1; i <= spettatori; i++) {
 
-	        if (i % 3 == 2) {
-	            this.postiSinistra++;
-	        }
-	        else if (i % 3 == 1) {
-	            this.postiCentrali++;
-	        }
-	        else {
-	            this.postiDestra++;
-	        }
-	    }
+            if (i % 3 == 2) {
+                postiSinistra.add(i);
+            }
+            else if (i % 3 == 1) {
+                postiCentrali.add(i);
+            }
+            else {
+                postiDestra.add(i);
+            }
+        }
 	}
 	
 	public int getAssegnaPostiDestra() {
-		return postiDestra;
+		return postiDestra.size();
 	}
 	
 	public int getAssegnaPostiSinistra() {
-		return postiSinistra;
+		return postiSinistra.size();
 	}
 	
 	public int getAssegnaPostiCentrali() {
-		return postiCentrali;
+		return postiCentrali.size();
 	}
 	
 	public void stampaPosti() {
 
-        System.out.print("Zona sinistra: ");
+		System.out.println("Zona sinistra: " + postiSinistra);
 
-        for (int i = 1; i <= spettatori; i++) {
-            if (i % 3 == 2) {
-                System.out.print(i + " ");
-            }
-        }
+        System.out.println("Zona centrale: " + postiCentrali);
 
-        System.out.println();
+        System.out.println("Zona destra: " + postiDestra);
 
-        System.out.print("Zona centrale: ");
-
-        for (int i = 1; i <= spettatori; i++) {
-            if (i % 3 == 1) {
-                System.out.print(i + " ");
-            }
-        }
-
-        System.out.println();
-
-        System.out.print("Zona destra: ");
-
-        for (int i = 1; i <= spettatori; i++) {
-            if (i % 3 == 0) {
-                System.out.print(i + " ");
-            }
-        }
-
-        System.out.println();
-
-        System.out.println("Assegnati " + postiSinistra + " posti a sinistra, " + postiCentrali + " posti al centro, " + postiDestra + " posti a destra; totale " + spettatori + " spettatori.");
+        System.out.println("Assegnati " + postiSinistra.size() + " posti a sinistra, " + postiCentrali.size() + " posti al centro, " + postiDestra.size() + " posti a destra; totale " + spettatori + " spettatori.");
         
     }
 	
