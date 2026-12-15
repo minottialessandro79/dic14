@@ -69,6 +69,18 @@ public class Cinema {
 	    }
 	}
 	
+	public ArrayList<Integer> getPostiSinistra() {
+	    return new ArrayList<>(postiSinistra);
+	}
+
+	public ArrayList<Integer> getPostiCentrali() {
+	    return new ArrayList<>(postiCentrali);
+	}
+
+	public ArrayList<Integer> getPostiDestra() {
+	    return new ArrayList<>(postiDestra);
+	}
+	
 	public int getAssegnaPostiDestra() {
 		return postiDestra.size();
 	}
@@ -81,40 +93,48 @@ public class Cinema {
 		return postiCentrali.size();
 	}
 	
-		public void stampaPosti() { //devo usare i getter e stampare con il ciclo usato in gestioneNomi del 7 Dicembre
+	public void setUltimoBiglietto(int ultimoBiglietto) {
+		this.ultimoBiglietto = ultimoBiglietto;
+	}
+	
+	public int getUltimoBiglietto() {
+		return ultimoBiglietto;
+	}
+	
+	public void stampaPosti() { //devo usare i getter e stampare con il ciclo usato in gestioneNomi del 7 Dicembre
 
-		    System.out.println("POSTI ASSEGNATI");
+	    System.out.println("POSTI ASSEGNATI");
 
-		    System.out.print("Zona sinistra: ");
-		    for (int biglietto : postiSinistra) {
-		        System.out.print(biglietto + " ");
-		    }
+	    System.out.print("Zona sinistra: ");
+	    for (int biglietto : getPostiSinistra()) {
+	        System.out.print(biglietto + " ");
+	    }
 
-		    System.out.println();
+	    System.out.println();
 
-		    System.out.print("Zona centrale: ");
-		    for (int biglietto : postiCentrali) {
-		        System.out.print(biglietto + " ");
-		    }
+	    System.out.print("Zona centrale: ");
+	    for (int biglietto : getPostiCentrali()) {
+	        System.out.print(biglietto + " ");
+	    }
 
-		    System.out.println();
+	    System.out.println();
 
-		    System.out.print("Zona destra: ");
-		    for (int biglietto : postiDestra) {
-		        System.out.print(biglietto + " ");
-		    }
+	    System.out.print("Zona destra: ");
+	    for (int biglietto : getPostiDestra()) {
+	        System.out.print(biglietto + " ");
+	    }
 
-		    System.out.println("\n");
+	    System.out.println("\n");
 
-		    System.out.println("Assegnati " + postiSinistra.size()
-		            + " posti a sinistra, "
-		            + postiCentrali.size() + " posti al centro, "
-		            + postiDestra.size() + " posti a destra.");
+	    System.out.println("Posti a sinistra: " + getPostiSinistra().size());
 
-		    System.out.println("Totale spettatori entrati: " + spettatori);
+	    System.out.println("Posti al centro: " + getPostiCentrali().size());
 
-		    System.out.println("Spettatori esclusi: " + spettatoriEsclusi);
-	    
+	    System.out.println("Posti a destra: " + getPostiDestra().size());
+
+	    System.out.println("Totale spettatori: " + spettatori);
+
+	    System.out.println("Spettatori esclusi: " + spettatoriEsclusi);
 	}
 
 }

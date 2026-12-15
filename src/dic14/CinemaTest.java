@@ -17,6 +17,8 @@ public class CinemaTest {
 
         System.out.println("Posti a destra: " + cinema.getAssegnaPostiDestra());
         
+        System.out.println("Ultimo biglietto: " + cinema.getUltimoBiglietto());
+        
         System.exit(0);
 	}
 
