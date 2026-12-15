@@ -1,9 +1,13 @@
 package dic14;
 
+import java.util.Scanner;
+
 public class CinemaTest {
 
 	public static void main(String[] args) {
 		Cinema cinema = new Cinema();
+		
+		Scanner input = new Scanner(System.in);
 
         cinema.setSpettatori();
         cinema.setAssegnaPosti();
