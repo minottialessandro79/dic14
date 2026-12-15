@@ -5,6 +5,7 @@ import java.util.Scanner;
 
 public class Cinema {
 	private int spettatori;
+	private int spettatoriEsclusi;
 	private int ultimoBiglietto = 0;
 	
 	private ArrayList<Integer> postiDestra = new ArrayList<>();
@@ -13,23 +14,25 @@ public class Cinema {
 	
 	Scanner input = new Scanner(System.in);
 	
-	public void setSpettatori() {
+	public void setSpettatori() { // Se gli spettatori sono più della capienza, riempie comunque la sala di 300 posti, poi fai la differenza tra spettatori e 300 e stampi quanti non possono entrare
 
-	    do {
-	        System.out.println("Inserisci il numero di spettatori (max 300): ");
-	        spettatori = input.nextInt();
+		System.out.println("Inserisci il numero di spettatori: ");
 
-	        if (spettatori > 300) {
-	            System.out.println("Capienza superata! " + "La sala dispone di soli 300 posti.");
+	    int numero = input.nextInt();
 
-	        } else if (spettatori <= 0) {
-	            System.out.println("Inserire almeno uno spettatore!");
-
-	        }
-
-	    } while (spettatori < 1 || spettatori > 300);
+	    if (numero <= 0) {
+	        spettatori = 0;
+	        spettatoriEsclusi = 0;
+	    }
+	    else if (numero > 300) {
+	        spettatori = 300;
+	        spettatoriEsclusi = numero - 300;
+	    }
+	    else {
+	        spettatori = numero;
+	        spettatoriEsclusi = 0;
+	    }
 	}
-	
 	public int getSpettatori() { 
 		return spettatori;
 	}
@@ -78,25 +81,40 @@ public class Cinema {
 		return postiCentrali.size();
 	}
 	
-	private void stampaZonaSinistra() {
-	    System.out.println("Zona sinistra: " + postiSinistra);
+		public void stampaPosti() { //devo usare i getter e stampare con il ciclo usato in gestioneNomi del 7 Dicembre
+
+		    System.out.println("POSTI ASSEGNATI");
+
+		    System.out.print("Zona sinistra: ");
+		    for (int biglietto : postiSinistra) {
+		        System.out.print(biglietto + " ");
+		    }
+
+		    System.out.println();
+
+		    System.out.print("Zona centrale: ");
+		    for (int biglietto : postiCentrali) {
+		        System.out.print(biglietto + " ");
+		    }
+
+		    System.out.println();
+
+		    System.out.print("Zona destra: ");
+		    for (int biglietto : postiDestra) {
+		        System.out.print(biglietto + " ");
+		    }
+
+		    System.out.println("\n");
+
+		    System.out.println("Assegnati " + postiSinistra.size()
+		            + " posti a sinistra, "
+		            + postiCentrali.size() + " posti al centro, "
+		            + postiDestra.size() + " posti a destra.");
+
+		    System.out.println("Totale spettatori entrati: " + spettatori);
+
+		    System.out.println("Spettatori esclusi: " + spettatoriEsclusi);
+	    
 	}
 
-	private void stampaZonaCentrale() {
-	    System.out.println("Zona centrale: " + postiCentrali);
-	}
-
-	private void stampaZonaDestra() {
-	    System.out.println("Zona destra: " + postiDestra);
-	}
-	
-	public void stampaPosti() {
-
-	    stampaZonaSinistra();
-	    stampaZonaCentrale();
-	    stampaZonaDestra();
-
-	    System.out.println("Assegnati " + getAssegnaPostiSinistra() + " posti a sinistra, " + getAssegnaPostiCentrali() + " posti al centro, " + getAssegnaPostiDestra() + " posti a destra; " + "totale " + getSpettatori() + " spettatori.");
-	}
-        
 }
