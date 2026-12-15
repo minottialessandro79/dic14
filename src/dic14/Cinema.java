@@ -33,20 +33,32 @@ public class Cinema {
 		return spettatori;
 	}
 	
+	private void aggiungiPostoSinistra(int numero) {
+	    postiSinistra.add(numero);
+	}
+
+	private void aggiungiPostoCentrale(int numero) {
+	    postiCentrali.add(numero);
+	}
+
+	private void aggiungiPostoDestra(int numero) {
+	    postiDestra.add(numero);
+	}
+	
 	public void setAssegnaPosti() {
 
-        for (int i = 1; i <= spettatori; i++) {
+	    for (int i = 1; i <= spettatori; i++) {
 
-            if (i % 3 == 2) {
-                postiSinistra.add(i);
-            }
-            else if (i % 3 == 1) {
-                postiCentrali.add(i);
-            }
-            else {
-                postiDestra.add(i);
-            }
-        }
+	        if (i % 3 == 2) {
+	            aggiungiPostoSinistra(i);
+	        }
+	        else if (i % 3 == 1) {
+	            aggiungiPostoCentrale(i);
+	        }
+	        else {
+	            aggiungiPostoDestra(i);
+	        }
+	    }
 	}
 	
 	public int getAssegnaPostiDestra() {
@@ -63,14 +75,44 @@ public class Cinema {
 	
 	public void stampaPosti() {
 
-		System.out.println("Zona sinistra: " + postiSinistra);
+	    int scelta = 0;
 
-        System.out.println("Zona centrale: " + postiCentrali);
+	    while (scelta != 2) {
 
-        System.out.println("Zona destra: " + postiDestra);
+	        System.out.println("\nRIEPILOGO SALA");
 
-        System.out.println("Assegnati " + postiSinistra.size() + " posti a sinistra, " + postiCentrali.size() + " posti al centro, " + postiDestra.size() + " posti a destra; totale " + spettatori + " spettatori.");
+	        System.out.println("Zona sinistra: " + postiSinistra);
+	        System.out.println("Zona centrale: " + postiCentrali);
+	        System.out.println("Zona destra: " + postiDestra);
+
+	        System.out.println("Assegnati " + postiSinistra.size() + " posti a sinistra, " + postiCentrali.size() + " posti al centro, " + postiDestra.size() + " posti a destra; totale " + spettatori + " spettatori.");
+
+	        System.out.println("\n1. Nuova prenotazione");
+	        System.out.println("2. Termina");
+	        System.out.print("Scelta: ");
+
+	        scelta = input.nextInt();
+
+	        switch (scelta) {
+
+	            case 1:
+	                setSpettatori();
+
+	                postiSinistra.clear();
+	                postiCentrali.clear();
+	                postiDestra.clear();
+
+	                setAssegnaPosti();
+	                break;
+
+	            case 2:
+	                System.out.println("Programma terminato.");
+	                break;
+
+	            default:
+	                System.out.println("Scelta non valida!");
+	        }
+	    }
+	}
         
     }
-	
-}
