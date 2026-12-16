@@ -23,8 +23,8 @@ public class CinemaTest {
         
         System.out.println("Ultimo biglietto: " + cinema.getUltimoBiglietto());
         
-        System.exit(0);
         input.close();
+        System.exit(0);
 	}
 
 }
