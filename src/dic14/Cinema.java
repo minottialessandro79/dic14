@@ -87,6 +87,14 @@ public class Cinema {
 		return ultimoBiglietto;
 	}
 	
+	public void setSpettatoriEsclusi(int spettatoriEsclusi) {
+		this.spettatoriEsclusi = spettatoriEsclusi;
+	}
+	
+	public int getSpettatoriEsclusi() {
+		return spettatoriEsclusi;
+	}
+	
 	private ArrayList<Integer> getPostiSinistra() {
 	    return postiSinistra;
 	}
@@ -103,21 +111,21 @@ public class Cinema {
 
 	    System.out.println("POSTI ASSEGNATI");
 
-	    System.out.print("Zona sinistra: " + getPostiSinistra());
+	    System.out.print("Zona sinistra: ");
 	    for (int biglietto : getPostiSinistra()) {
 	        System.out.print(biglietto + " ");
 	    }
 
 	    System.out.println();
 
-	    System.out.print("Zona centrale: " + getPostiCentrali());
+	    System.out.print("Zona centrale: ");
 	    for (int biglietto : getPostiCentrali()) {
 	        System.out.print(biglietto + " ");
 	    }
 
 	    System.out.println();
 
-	    System.out.print("Zona destra: " + getPostiDestra());
+	    System.out.print("Zona destra: ");
 	    for (int biglietto : getPostiDestra()) {
 	        System.out.print(biglietto + " ");
 	    }
