@@ -140,7 +140,9 @@ public class Cinema {
 
 	    System.out.println("Totale spettatori: " + getSpettatori());
 
-	    System.out.println("Spettatori esclusi: " + spettatoriEsclusi);
+	    System.out.println("Spettatori esclusi: " + getSpettatoriEsclusi());
+	    
+	    System.exit(0);
 	}
 
 }
