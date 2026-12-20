@@ -5,24 +5,28 @@ import java.util.Scanner;
 public class CinemaTest {
 
 	public static void main(String[] args) {
-		Cinema cinema = new Cinema();
-		
 		Scanner input = new Scanner(System.in);
 
-        cinema.setSpettatori();
-        cinema.setAssegnaPosti();
+        Cinema cinema = new Cinema(300);
+
+        int numero;
+
+        while (true) {
+
+            System.out.println("Quanti biglietti vuoi acquistare?");
+            System.out.println("Inserisci 0 per terminare.");
+
+            numero = input.nextInt();
+
+            if (numero == 0) {
+                break;
+            }
+
+            cinema.setSpettatori(numero);
+        }
+
         cinema.stampaPosti();
 
-        System.out.println("Numero spettatori: " + cinema.getSpettatori());
-
-        System.out.println("Posti a sinistra: " + cinema.getAssegnaPostiSinistra());
-
-        System.out.println("Posti al centro: " + cinema.getAssegnaPostiCentrali());
-
-        System.out.println("Posti a destra: " + cinema.getAssegnaPostiDestra());
-        
-        System.out.println("Ultimo biglietto: " + cinema.getUltimoBiglietto());
-        
         input.close();
         System.exit(0);
 	}

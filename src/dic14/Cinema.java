@@ -7,6 +7,7 @@ public class Cinema {
 	private int spettatori;
 	private int spettatoriEsclusi;
 	private int ultimoBiglietto = 0;
+	private int capienza;
 	
 	private ArrayList<Integer> postiDestra = new ArrayList<>();
 	private ArrayList<Integer> postiSinistra = new ArrayList<>();
@@ -14,23 +15,31 @@ public class Cinema {
 	
 	Scanner input = new Scanner(System.in);
 	
-	public void setSpettatori() { // Se gli spettatori sono più della capienza, riempie comunque la sala di 300 posti, poi fai la differenza tra spettatori e 300 e stampi quanti non possono entrare
+	public Cinema(int capienza) {
 
-		System.out.println("Inserisci il numero di spettatori: ");
-
-	    int numero = input.nextInt();
-
-	    if (numero <= 0) {
-	        spettatori = 0;
-	        spettatoriEsclusi = 0;
-	    }
-	    else if (numero > 300) {
-	        spettatori = 300;
-	        spettatoriEsclusi = numero - 300;
+	    if (capienza <= 0 || capienza % 3 != 0) {
+	        System.out.println("Capienza non valida.");
+	        this.capienza = 300;
 	    }
 	    else {
-	        spettatori = numero;
-	        spettatoriEsclusi = 0;
+	        this.capienza = capienza;
+	    }
+	}
+	
+	public void setSpettatori(int numero) {
+
+	    int postiLiberi = capienza - ultimoBiglietto;
+
+	    if (numero <= 0) {
+	        System.out.println("Numero di biglietti non valido.");
+	    }
+	    else if (numero > postiLiberi) {
+	        System.out.println("Posti disponibili: " + postiLiberi);
+	        System.out.println("Impossibile effettuare la vendita.");
+	    }
+	    else {
+	        spettatori += numero;
+	        setAssegnaPosti(numero);
 	    }
 	}
 	public int getSpettatori() { 
@@ -49,20 +58,20 @@ public class Cinema {
 	    postiDestra.add(numero);
 	}
 	
-	public void setAssegnaPosti() {
+	public void setAssegnaPosti(int numero) {
 
-	    for (int i = 1; i <= spettatori; i++) {
+	    for (int i = 1; i <= numero; i++) {
 
 	        ultimoBiglietto++;
 
 	        if (ultimoBiglietto % 3 == 2) {
-	        	aggiungiPostoSinistra(ultimoBiglietto);
+	            aggiungiPostoSinistra(ultimoBiglietto);
 	        }
 	        else if (ultimoBiglietto % 3 == 1) {
-	        	aggiungiPostoCentrale(ultimoBiglietto);
+	            aggiungiPostoCentrale(ultimoBiglietto);
 	        }
 	        else {
-	        	aggiungiPostoDestra(ultimoBiglietto);
+	            aggiungiPostoDestra(ultimoBiglietto);
 	        }
 	    }
 	}
